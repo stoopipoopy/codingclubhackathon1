@@ -19,22 +19,22 @@ public class freecam : MonoBehaviour
         {
             Cursor.visible = false;
             Cursor.lockState = CursorLockMode.Locked;
-            Movement();
-            Rotation();
+            FreeMovement();
+            FreeRotation();
         } else{
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
         }
     }
 
-    void Rotation(){
+    void FreeRotation(){
         Vector3 mouseInput = new Vector3(-Input.GetAxis("Mouse Y"),Input.GetAxis("Mouse X"),0);
         transform.Rotate(mouseInput * sensitivity * Time.deltaTime * 50);
         Vector3 euler = transform.rotation.eulerAngles;
         transform.rotation = Quaternion.Euler(euler.x,euler.y,0);
     }
 
-    void Movement(){
+    void FreeMovement(){
         if(Input.GetKey(KeyCode.LeftShift)){
             currentSpeed = fastspeed;
         } else if(Input.GetKey(KeyCode.LeftControl)){
